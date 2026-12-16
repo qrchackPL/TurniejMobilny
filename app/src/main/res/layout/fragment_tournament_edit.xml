@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <EditText
+        android:id="@+id/editTournamentName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Nazwa turnieju"
+        android:inputType="textCapSentences"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <EditText
+        android:id="@+id/editTournamentSport"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Dyscyplina"
+        android:inputType="textCapSentences"
+        app:layout_constraintTop_toBottomOf="@id/editTournamentName"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <EditText
+        android:id="@+id/editTournamentStartDate"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Data rozpoczęcia (RRRR-MM-DD)"
+        android:inputType="date"
+        app:layout_constraintTop_toBottomOf="@id/editTournamentSport"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <EditText
+        android:id="@+id/editTournamentEndDate"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Data zakończenia (RRRR-MM-DD)"
+        android:inputType="date"
+        app:layout_constraintTop_toBottomOf="@id/editTournamentStartDate"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <Button
+        android:id="@+id/btnSaveTournament"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Zapisz"
+        app:layout_constraintTop_toBottomOf="@id/editTournamentEndDate"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
