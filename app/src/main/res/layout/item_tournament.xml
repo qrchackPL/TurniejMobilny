@@ -14,7 +14,7 @@
         android:textStyle="bold"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toStartOf="@id/btnDeleteTournament" />
 
     <TextView
         android:id="@+id/txtTournamentSport"
@@ -23,7 +23,7 @@
         android:layout_marginTop="4dp"
         app:layout_constraintTop_toBottomOf="@id/txtTournamentName"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toStartOf="@id/btnDeleteTournament" />
 
     <TextView
         android:id="@+id/txtTournamentDates"
@@ -33,6 +33,35 @@
         android:textSize="12sp"
         app:layout_constraintTop_toBottomOf="@id/txtTournamentSport"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnDeleteTournament" />
+
+    <ImageButton
+        android:id="@+id/btnDeleteTournament"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:background="@drawable/button_delete_background"
+        android:contentDescription="Usuń turniej"
+        android:src="@android:drawable/ic_menu_delete"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+    <androidx.constraintlayout.widget.Group
+        android:id="@+id/tournamentContent"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:constraint_referenced_ids="
+        txtTournamentName,
+        txtTournamentSport,
+        txtTournamentDates,
+        btnDeleteTournament" />
+    <include
+        android:id="@+id/deleteConfirmation"
+        layout="@layout/item_delete"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

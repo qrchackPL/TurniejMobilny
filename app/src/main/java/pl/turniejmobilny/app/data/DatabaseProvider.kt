@@ -15,7 +15,9 @@ object DatabaseProvider
                 context.applicationContext,
                 AppDatabase::class.java,
                 "turniej_mobilny.db"
-            ).build()
+            )
+                .addMigrations(MIGRATION_2_3)
+                .build()
         }
 
         return INSTANCE!!

@@ -14,7 +14,7 @@
         android:textStyle="bold"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toStartOf="@+id/btnDeleteTeam" />
 
     <TextView
         android:id="@+id/txtTeamSport"
@@ -23,6 +23,35 @@
         android:layout_marginTop="4dp"
         app:layout_constraintTop_toBottomOf="@id/txtTeamName"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/btnDeleteTeam" />
+
+    <ImageButton
+        android:id="@+id/btnDeleteTeam"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:background="@drawable/button_delete_background"
+        android:contentDescription="Usuń drużynę"
+        android:src="@android:drawable/ic_menu_delete"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+    <androidx.constraintlayout.widget.Group
+        android:id="@+id/teamContent"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:constraint_referenced_ids="
+        txtTeamName,
+        txtTeamSport,
+        btnDeleteTeam" />
+
+    <include
+        android:id="@+id/deleteConfirmation"
+        layout="@layout/item_delete"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

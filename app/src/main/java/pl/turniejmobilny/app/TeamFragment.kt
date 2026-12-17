@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView
 import kotlinx.coroutines.launch
 import pl.turniejmobilny.app.data.DatabaseProvider
 import com.google.android.material.floatingactionbutton.FloatingActionButton
+import android.widget.Toast
 
 class TeamFragment : Fragment()
 {
@@ -29,11 +30,41 @@ class TeamFragment : Fragment()
     override fun onViewCreated(view: View, savedInstanceState: Bundle?)
     {
         super.onViewCreated(view, savedInstanceState)
-
         val recyclerView = view.findViewById<RecyclerView>(R.id.recyclerTeams)
-
         recyclerView.layoutManager = LinearLayoutManager(requireContext())
 
+        fun loadTeams()
+        {
+            lifecycleScope.launch{
+                val database = DatabaseProvider.getDatabase(requireContext())
+                val teams = database.teamDao().getAllTeams()
+
+                recyclerView.adapter = TeamAdapter(teams) { team ->
+                    lifecycleScope.launch{
+                        try
+                        {
+                            database.teamDao().deleteTeam(team)
+
+                            Toast.makeText(
+                                requireContext(),
+                                "Usunięto drużynę: ${team.name}",
+                                Toast.LENGTH_SHORT
+                            ).show()
+
+                            loadTeams()
+                        }
+                        catch (e: Exception)
+                        {
+                            Toast.makeText(
+                                requireContext(),
+                                "Nie wolno usunąć drużyny zarejestrowanej w turnieju",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                    }
+                }
+            }
+        }
         val btnAddTeam = view.findViewById<FloatingActionButton>(R.id.btnAddTeam)
 
         btnAddTeam.setOnClickListener {
@@ -43,11 +74,6 @@ class TeamFragment : Fragment()
                 .commit()
         }
 
-        lifecycleScope.launch{
-            val database = DatabaseProvider.getDatabase(requireContext())
-            val teams = database.teamDao().getAllTeams()
-
-            recyclerView.adapter = TeamAdapter(teams)
-        }
+        loadTeams()
     }
 }

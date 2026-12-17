@@ -14,7 +14,7 @@ import pl.turniejmobilny.app.data.dao.*
         TeamsInTournament::class,
         Tournament::class
     ],
-    version = 2,
+    version = 3,
 )
 @TypeConverters(Converters::class)
 
