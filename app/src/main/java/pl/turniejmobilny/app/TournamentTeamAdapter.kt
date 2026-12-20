@@ -10,7 +10,8 @@ import pl.turniejmobilny.app.data.entity.Team
 
 class TournamentTeamAdapter(
     private val teams: List<Team>,
-    private val onRemoveTeamClicked: (Team) -> Unit
+    private val onRemoveTeamClicked: (Team) -> Unit,
+    private val onTeamClicked: (Team) -> Unit
 ) : RecyclerView.Adapter<TournamentTeamAdapter.TeamViewHolder>()
 {
     class TeamViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView)
@@ -35,8 +36,13 @@ class TournamentTeamAdapter(
 
         holder.name.text = team.name
         holder.sport.text = team.sport
+
         holder.btnRemoveTeam.setOnClickListener {
             onRemoveTeamClicked(team)
+        }
+
+        holder.itemView.setOnClickListener {
+            onTeamClicked(team)
         }
     }
 

@@ -136,6 +136,31 @@ interface MatchDao
               goalsScored DESC
 """)
     suspend fun getTournamentTable(tournamentId: Long): List<TournamentTableItem>
+
+    @Query("""
+    SELECT    matches.id,
+              homeTeam.name AS homeTeam,
+              awayTeam.name AS awayTeam,
+              matches.durationMinutes,
+              matches.status,
+              matches.homeScore,
+              matches.awayScore,
+              reservations.startTime AS startTime,
+              fields.name AS fieldName
+    FROM      matches
+    JOIN      teams AS homeTeam ON matches.homeTeamID = homeTeam.id
+    JOIN      teams AS awayTeam ON matches.awayTeamID = awayTeam.id
+    LEFT JOIN reservations      ON reservations.matchId = matches.id
+    LEFT JOIN fields            ON fields.id = reservations.fieldId
+    WHERE     matches.tournamentID = :tournamentId
+          AND (matches.homeTeamID = :teamId OR matches.awayTeamID = :teamId)
+    ORDER BY  CASE WHEN reservations.startTime IS NULL THEN 1 ELSE 0 END,
+              reservations.startTime ASC
+""")
+    suspend fun getMatchesForTeam(
+        tournamentId: Long,
+        teamId: Long
+    ): List<MatchListItem>
     @Update
     suspend fun updateMatch(match: Match)
 

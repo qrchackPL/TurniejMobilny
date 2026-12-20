@@ -46,31 +46,42 @@ class TournamentDetailsFragment : Fragment(R.layout.fragment_tournament_details)
                 R.id.recyclerTournamentTeams
             ) ?: return@launch
 
-            recyclerTeams.adapter = TournamentTeamAdapter(teams) { team ->
-                lifecycleScope.launch {
-                    val result = database.teamsInTournamentDao()
-                        .removeTeamFromTournament(tournamentId, team.id)
+            recyclerTeams.adapter = TournamentTeamAdapter(
+                teams,
+                { team ->
+                    lifecycleScope.launch {
+                        val result = database.teamsInTournamentDao()
+                            .removeTeamFromTournament(tournamentId, team.id)
+                        if (result > 0)
+                        {
+                            Toast.makeText(
+                                requireContext(),
+                                "Drużyna usunięta z turnieju",
+                                Toast.LENGTH_SHORT
+                            ).show()
 
-                    if (result > 0)
-                    {
-                        Toast.makeText(
-                            requireContext(),
-                            "Drużyna usunięta z turnieju",
-                            Toast.LENGTH_SHORT
-                        ).show()
-
-                        loadTeams()
+                            loadTeams()
+                        }
+                        else
+                        {
+                            Toast.makeText(
+                                requireContext(),
+                                "Nie można usunąć drużyny — jest przypisana do meczu",
+                                Toast.LENGTH_LONG
+                            ).show()
+                        }
                     }
-                    else
-                    {
-                        Toast.makeText(
-                            requireContext(),
-                            "Nie można usunąć drużyny — jest przypisana do meczu",
-                            Toast.LENGTH_LONG
-                        ).show()
-                    }
+                },
+                { team ->
+                    parentFragmentManager.beginTransaction()
+                        .replace(
+                            R.id.fragment_container,
+                            TeamMatchFragment.newInstance(tournamentId, team.id, team.name)
+                        )
+                        .addToBackStack(null)
+                        .commit()
                 }
-            }
+            )
         }
     }
     private fun loadMatches()
@@ -187,6 +198,13 @@ class TournamentDetailsFragment : Fragment(R.layout.fragment_tournament_details)
         }
     }
 
+    override fun onResume()
+    {
+        super.onResume()
+
+        loadTable()
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?)
     {
         super.onViewCreated(view, savedInstanceState)
@@ -274,7 +292,7 @@ class TournamentDetailsFragment : Fragment(R.layout.fragment_tournament_details)
         loadTeams()
         loadMatches()
         loadSchedule()
-        loadTable()
+        //loadTable()
         //testTournamentTable()
     }
 }
