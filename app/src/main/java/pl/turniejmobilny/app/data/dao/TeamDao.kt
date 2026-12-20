@@ -16,6 +16,9 @@ interface TeamDao
     @Query("SELECT * FROM teams")
     suspend fun getAllTeams(): List<Team>
 
+    @Query("SELECT * FROM teams WHERE sport = :sport")
+    suspend fun getTeamsBySport(sport: String): List<Team>
+
     @Query("SELECT * FROM teams WHERE id = :id")
     suspend fun getTeamById(id: Long): Team?
 

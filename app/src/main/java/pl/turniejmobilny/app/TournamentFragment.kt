@@ -69,7 +69,7 @@ class TournamentFragment : Fragment()
         val btnAddTournament = view.findViewById<FloatingActionButton>(R.id.btnAddTournament)
         btnAddTournament.setOnClickListener {
             parentFragmentManager.beginTransaction()
-                .replace(R.id.fragment_container, TournamentEditFragment())
+                .replace(R.id.fragment_container, TournamentEditFragment.newInstance())
                 .addToBackStack(null)
                 .commit()
         }

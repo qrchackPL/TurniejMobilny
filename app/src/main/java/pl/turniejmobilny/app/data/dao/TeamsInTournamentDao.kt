@@ -12,6 +12,12 @@ interface TeamsInTournamentDao
     suspend fun addTeamToTournament(relation: TeamsInTournament)
 
     @Query("""
+    SELECT COUNT(*)
+    FROM teamsInTournament
+    WHERE tournamentId = :tournamentId
+""")
+    suspend fun getTeamCountForTournament(tournamentId: Long): Int
+    @Query("""
     SELECT teams.*
     FROM   teams
     JOIN   teamsInTournament ON teams.id = teamsInTournament.teamId
@@ -23,6 +29,18 @@ interface TeamsInTournamentDao
     DELETE FROM teamsInTournament
     WHERE tournamentId = :tournamentId
     AND teamId = :teamId
+    AND NOT EXISTS (
+        SELECT 1
+        FROM matches
+        WHERE matches.tournamentID = :tournamentId
+        AND (
+            matches.homeTeamID = :teamId
+            OR matches.awayTeamID = :teamId
+        )
+    )
 """)
-    suspend fun removeTeamFromTournament(tournamentId: Long, teamId: Long)
+    suspend fun removeTeamFromTournament(
+        tournamentId: Long,
+        teamId: Long
+    ): Int
 }

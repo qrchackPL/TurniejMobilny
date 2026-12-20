@@ -43,12 +43,14 @@ interface ReservationDao
     JOIN     teams        H ON M.homeTeamID = H.id
     JOIN     teams        A ON M.awayTeamID = A.id
     WHERE    R.fieldId = :fieldId
+         AND R.matchId != :excludedMatchId
          AND datetime(R.startTime) < datetime(:startTime, '+' || :durationMinutes || ' minutes')
          AND datetime(R.startTime, '+' || M.durationMinutes || ' minutes') > datetime(:startTime)
 """)
     suspend fun findFieldConflicts(
         fieldId: Long,
         startTime: String,
-        durationMinutes: Int
+        durationMinutes: Int,
+        excludedMatchId: Long
     ): List<FieldConflict>
 }

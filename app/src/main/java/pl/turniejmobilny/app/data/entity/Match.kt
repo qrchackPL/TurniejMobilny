@@ -11,7 +11,6 @@ enum class MatchStatus
     PLAYED,
     CANCELLED
 }
-
 @Entity(tableName = "matches",
         indices = [
             Index(value = ["tournamentID"]),
