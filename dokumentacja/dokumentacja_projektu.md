@@ -212,9 +212,9 @@ Dla każdej drużyny obliczane są:
 - liczba punktów klasyfikacyjnych.
 
 Drużyny są sortowane według następujących kryteriów:
-1\. liczba punktów klasyfikacyjnych – malejąco,
-2\. różnica bramek – malejąco,
-3\. liczba zdobytych bramek – malejąco.
+1. liczba punktów klasyfikacyjnych – malejąco,
+2. różnica bramek – malejąco,
+3. liczba zdobytych bramek – malejąco.
 
 Drużyny, które nie rozegrały jeszcze żadnego meczu, również są prezentowane w tabeli z zerowymi statystykami.
 
@@ -278,16 +278,32 @@ Interfejs został dostosowany do orientacji pionowej i poziomej urządzenia.
 
 W orientacji poziomej ekran szczegółów turnieju wykorzystuje układ z bocznym panelem nawigacyjnym oraz obszarem roboczym przeznaczonym na zawartość wybranej zakładki.
 
-### 6.8. Dokumentacja fotograficzna interfejsu
+### 6.8. Zrzuty ekranu
 
 Poniższe zrzuty ekranu przedstawiają najważniejsze widoki aplikacji:
 
 | Zrzut ekranu | Prezentowany element |
 |---|---|
-| `T01\_1\_utworzenie\_turnieju.png` | Tworzenie turnieju |
-| `T03\_1\_lista\_meczow.png` | Lista spotkań |
-| `T03\_2\_terminarz.png` | Terminarz |
-| `T10\_1\_orientacja\_pozioma.png` | Układ poziomy |
+| `T01_1_utworzenie_turnieju.png` | Ekran tworzenia turnieju |
+| `T01_2_turniej_na_liscie.png` | Turniej na liście turniejów |
+| `T01_3_turniej_po_edycji.png` | Ekran edycji turnieju |
+| `T02_1_dodawanie_druzyn.png` | Ekran dodawania drużyn |
+| `T02_2_druzyny_po_dodaniu.png` | Drużyna na liście drużyn |
+| `T03_1_tworzenie_meczu.png` | Ekran tworzenia meczu |
+| `T03_2_mecze_po_dodaniu.png` | Mecze na liście meczy |
+| `T03_3_edycja_meczu_wybor_boiska.png` | Ekran edycji meczu - wybór boiska |
+| `T03_4_mecze_po_rezerwacji.png` | Mecze po wprowadzeniu rezerwacji |
+| `T04_1_sprawdzenie_konfliktu.png` | Wybór drużyny przeciwnika - wybrana drużyna znika z listy |
+| `T05_1_tylko_dodatnie_w_wyniku.png` | Wprowadzenie wyniku - interfejs uniemożliwia wprowadzenie ujemnego wyniku |
+| `T06_1_wprowadzeni_wyniku.png` | Mecze z wprowadzonymi wynikami |
+| `T06_2_tabela_po_rozegraniu.png` | Ekran tabeli |
+| `T06_3_wyniki_po_edycji.png` | Mecze po edycji wyników |
+| `T06_4_tabela_po_edycji_wynikow.png` | Ekran tabeli ze zaktualizowaną punktacją |
+| `T08_1_konflikt_rezerwacji.png` | Konflikt rezerwacji uniemożliwia zapis rezerwacji |
+| `T10_1_orientacja_pozioma_druzyny.png` | Orientacja poziomia - ekran drużyn |
+| `T10_2_orientacja_pozioma_mecze.png` | Orientacja pozioma - ekran meczy |
+| `T10_3_orientacja_pozioma_terminarz.png` | Orientacja pozioma - ekran terminarza |
+| `T10_4_orientacja_pozioma_tabela.png` | Orientacja pozioma - ekran tabeli |
 
 Pełny zestaw zrzutów ekranu znajduje się w katalogu `dokumentacja/screenshots/`.
 
@@ -368,12 +384,12 @@ Podstawowe parametry aplikacji:
 
 Aby uruchomić projekt:
 
-1\. Otworzyć Android Studio.
-2\. Wybrać opcję otwarcia istniejącego projektu.
-3\. Wskazać katalog główny `TurniejMobilny`.
-4\. Poczekać na synchronizację Gradle.
-5\. Wybrać konfigurację uruchomieniową `app`.
-6\. Wybrać emulator lub podłączone urządzenie Android.
+1. Otworzyć Android Studio.
+2. Wybrać opcję otwarcia istniejącego projektu.
+3. Wskazać katalog główny `TurniejMobilny`.
+4. Poczekać na synchronizację Gradle.
+5. Wybrać konfigurację uruchomieniową `app`.
+6. Wybrać emulator lub podłączone urządzenie Android.
 
 ### 8.4. Kompilacja i uruchomienie
 
