@@ -1,5 +1,6 @@
 package pl.turniejmobilny.app
 
+import android.graphics.Color
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -7,9 +8,11 @@ import androidx.fragment.app.Fragment
 import android.widget.TextView
 import android.widget.Button
 import android.widget.Toast
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.color.MaterialColors
 import kotlinx.coroutines.launch
 import pl.turniejmobilny.app.data.DatabaseProvider
 import java.time.LocalDate
@@ -168,10 +171,34 @@ class TournamentDetailsFragment : Fragment(R.layout.fragment_tournament_details)
             R.id.panelTable
         )
 
+        val tabs = mapOf(
+            R.id.panelTeams to R.id.btnTabTeams,
+            R.id.panelMatches to R.id.btnTabMatches,
+            R.id.panelSchedule to R.id.btnTabSchedule,
+            R.id.panelTable to R.id.btnTabTable
+        )
+
         for (id in panels)
         {
             view.findViewById<View>(id).visibility =
                 if (id == panelId) View.VISIBLE else View.GONE
+
+            val button = view.findViewById<Button>(tabs[id]!!)
+
+            if (id == panelId)
+            {
+                button.setBackgroundResource(R.drawable.bg_tab_active)
+                button.backgroundTintList = null
+                button.setTextColor(Color.WHITE)
+            }
+            else
+            {
+                button.setBackgroundResource(R.drawable.bg_tab_inactive)
+                button.backgroundTintList = null
+                button.setTextColor(
+                    MaterialColors.getColor(button, com.google.android.material.R.attr.colorPrimary)
+                )
+            }
         }
     }
 

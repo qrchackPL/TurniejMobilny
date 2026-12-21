@@ -293,7 +293,9 @@ class MatchEditFragment : Fragment(R.layout.fragment_match_edit)
         //id turnieju
         val tournamentId = arguments?.getLong(ARG_TOURNAMENT_ID) ?: return
         //id meczi
-        val matchId = arguments?.getLong(ARG_MATCH_ID)
+        val matchId = arguments
+            ?.takeIf { it.containsKey(ARG_MATCH_ID) }
+            ?.getLong(ARG_MATCH_ID)
 
         //--------------------- KONTROLKI ----------------------
         val spinnerHome = view.findViewById<Spinner>(R.id.spinnerHomeTeam)
